@@ -7,6 +7,7 @@ signal collect_health()
 signal collect_money()
 signal died
 signal deduct_money(amount : int)
+signal max_health_changed(newMax : int)
 
 # Basics
 var MAX_SPEED = 540
@@ -21,6 +22,9 @@ var health := 3
 var safe_shot_upgrade  := false
 var triple_shot_upgrade := false
 var long_shot_upgrade  := false
+var med_shield_upgrade  := false
+var large_shield_upgrade  := false
+var master_shield_upgrade  := false
 
 # Components
 @onready var navigateScreen = $NavigateScreenComponent
@@ -144,6 +148,21 @@ func enable_upgrade(type : Enums.Upgrades):
 		Enums.Upgrades.LONG_SHOT:
 			long_shot_upgrade = true
 			print("You have long shot!")
+		Enums.Upgrades.MED_SHIELD:
+			med_shield_upgrade = true
+			maxHealth = 3
+			max_health_changed.emit(maxHealth)
+			print("You have medium shields!")
+		Enums.Upgrades.HEAVY_SHIELD:
+			large_shield_upgrade = true
+			maxHealth = 4
+			max_health_changed.emit(maxHealth)
+			print("You have large shields!")
+		Enums.Upgrades.MASTER_SHIELD:
+			master_shield_upgrade = true
+			maxHealth = 5
+			max_health_changed.emit(maxHealth)
+			print("You have master shields!")
 
 func disable_ship():
 	velocity = Vector2(0,0)

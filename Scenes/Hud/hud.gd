@@ -34,3 +34,6 @@ func update_money_label(currentMoney : int):
 func update_shield_bar(health : int):
 	shieldBar.value = health
 
+func update_shield_bar_max(newMax : int):
+	shieldBar.max_value = newMax
+

@@ -135,6 +135,7 @@ func _init_player() -> void:
 	player.collect_health.connect(_on_health_added)
 	player.collect_money.connect(_on_money_added)
 	player.deduct_money.connect(_on_deduct_money)
+	player.max_health_changed.connect(_on_max_health_changed)
 	
 	entity_root.call_deferred("add_child", player)
 
@@ -317,10 +318,14 @@ func _on_update_score(points : int):
 func _on_update_health(health : int):
 	hud.update_shield_bar(health)
 
+func _on_max_health_changed(newMax : int):
+	hud.update_shield_bar_max(newMax)
+
 
 func _on_player_died():
 	lives -= 1
 	hud.update_lives_label(lives)
+	hud.update_shield_bar_max(3)
 	
 	if lives < 1:
 		game_over()

@@ -1,7 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://dnof5csgfeu1f"]
+[gd_scene load_steps=5 format=3 uid="uid://dnof5csgfeu1f"]
 
 [ext_resource type="Script" path="res://Scenes/Level/ShieldBar.gd" id="1_e5bia"]
 [ext_resource type="Script" path="res://Scenes/Hud/hud.gd" id="1_j2y74"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tytco"]
+bg_color = Color(0.364706, 0.364706, 0.364706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gseso"]
+bg_color = Color(0, 0.572549, 1, 1)
 
 [node name="Hud" type="Control"]
 layout_mode = 3
@@ -56,6 +62,8 @@ offset_left = 568.0
 offset_top = 8.0
 offset_right = 672.0
 offset_bottom = 32.0
+theme_override_styles/background = SubResource("StyleBoxFlat_tytco")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gseso")
 max_value = 3.0
 step = 1.0
 show_percentage = false
