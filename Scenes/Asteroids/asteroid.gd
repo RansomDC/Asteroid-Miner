@@ -9,6 +9,9 @@ var speed := 50
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	a.rotation = randf_range(0, 3*PI)
+	
+	if a is Asteroid_sm or a is Asteroid_md:
+		speed = randf_range(35, 125)
 
 func _physics_process(delta):
 	a.global_position += movement_vector.rotated(a.rotation) * speed * delta
