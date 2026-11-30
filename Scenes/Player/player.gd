@@ -10,21 +10,25 @@ signal deduct_money(amount : int)
 signal max_health_changed(newMax : int)
 
 # Basics
-var MAX_SPEED = 540
-var speed = 30
-var turn_speed = 5
+var MAX_SPEED          = 540
+var speed              = 30
+var turn_speed         = 5
 var rotation_direction = 0
-var ship_size = 45
-var maxHealth := 3
-var health := 3
+var ship_size          = 45
+var maxHealth          := 3
+var health             := 3
+var brakes_deceleration = 250.0
 
 # Upgrades
-var safe_shot_upgrade  := false
-var triple_shot_upgrade := false
-var long_shot_upgrade  := false
-var med_shield_upgrade  := false
-var large_shield_upgrade  := false
+var safe_shot_upgrade      := false
+var triple_shot_upgrade    := false
+var long_shot_upgrade      := false
+var med_shield_upgrade     := false
+var large_shield_upgrade   := false
 var master_shield_upgrade  := false
+var med_engine_upgrade     := false
+var large_engine_upgrade   := false
+var brakes_engine_upgrade  := false
 
 # Components
 @onready var navigateScreen = $NavigateScreenComponent
@@ -67,6 +71,9 @@ func _physics_process(delta):
 	
 	if !playerIsDead or !is_disabled:
 		rotation += rotation_direction * turn_speed * delta
+	
+	if brakes_engine_upgrade && !Input.is_action_just_pressed("ui_up"):
+		velocity = velocity.move_toward(Vector2.ZERO, brakes_deceleration * delta)
 	
 	move_and_slide()
 	navScreen()
@@ -165,6 +172,19 @@ func enable_upgrade(type : Enums.Upgrades):
 			maxHealth = 5
 			max_health_changed.emit(maxHealth)
 			print("You have master shields!")
+		Enums.Upgrades.MED_ENGINES:
+			med_engine_upgrade = true
+			speed = 15
+			MAX_SPEED = 440
+			print("You have medium engines")
+		Enums.Upgrades.HEAVY_ENGINES:
+			large_engine_upgrade = true
+			speed = 30
+			MAX_SPEED = 540
+			print("You have heavy engines")
+		Enums.Upgrades.BRAKES:
+			brakes_engine_upgrade = true
+			print("You have brakes")
 
 func disable_ship():
 	velocity = Vector2(0,0)
