@@ -52,7 +52,7 @@ var rng = RandomNumberGenerator.new()
 var score             : int = 0
 var overallScore      : int = 0
 var lives             : int = 3
-var money             : int = 5
+var money             : int = 0
 var current_level     : int = 1
 
 func _ready() -> void:
@@ -295,7 +295,7 @@ func on_spawn_asteroid_request(positionx : Array, assType : Script) -> void:
 			new_asteroid = asteroid_manager.asteroid_sm.instantiate()
 			asteroid_manager.setup_asteroid(new_asteroid, position)
 
-func on_spawn_crystal(position: Vector2, crystalType : PackedScene):
+func spawn_crystal(position: Vector2, crystalType : PackedScene):
 	var new_crystal = crystalType.instantiate()
 	new_crystal.position = position
 	entity_root.call_deferred("add_child", new_crystal)
@@ -306,6 +306,10 @@ func _on_money_added():
 
 func _on_deduct_money(amount : int):
 	money -= amount
+	hud.update_money_label(money)
+
+func _update_money(amount: int):
+	money = amount
 	hud.update_money_label(money)
 
 func _on_health_added(health : int):
@@ -322,10 +326,17 @@ func _on_max_health_changed(newMax : int):
 	hud.update_shield_bar_max(newMax)
 
 
-func _on_player_died():
+func _on_player_died(position : Vector2):
 	lives -= 1
 	hud.update_lives_label(lives)
 	hud.update_shield_bar_max(3)
+	var droppedMoney = int(money * 0.75)
+	for crystal in droppedMoney:
+		print(crystal)
+		spawn_crystal(position, money_crystal)
+	_update_money(0)
+	
+	
 	
 	if lives < 1:
 		game_over()

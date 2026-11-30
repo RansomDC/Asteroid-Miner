@@ -33,7 +33,7 @@ func _on_area_entered(area):
 		area.queue_free()
 		destroy()
 	
-	if area.get_parent() is Player:
+	if area.get_parent() is Player && !area.get_parent().playerIsDead:
 		queue_free()
 
 func destroy():
