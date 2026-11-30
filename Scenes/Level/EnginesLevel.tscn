@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bxhbwro8irrqr"]
+[gd_scene load_steps=7 format=3 uid="uid://bxhbwro8irrqr"]
 
 [ext_resource type="Script" path="res://Scenes/Level/EnginesLevel.gd" id="1_ghfvf"]
 [ext_resource type="Script" path="res://Scenes/Level/PlayerSpawnLocation.gd" id="2_tk27j"]
 [ext_resource type="PackedScene" uid="uid://j3b026we2hbk" path="res://Scenes/Storefront/Storefront.tscn" id="3_4rdh3"]
+[ext_resource type="PackedScene" uid="uid://dgifdjx1io3k0" path="res://Scenes/Upgrade/Upgrade.tscn" id="4_731tb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jnwjf"]
 radius = 64.0
@@ -30,5 +31,14 @@ position = Vector2(960, 896)
 [node name="Exit Collision" type="CollisionShape2D" parent="Exit/ExitArea"]
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_e4ahk")
+
+[node name="MediumThrust" parent="." instance=ExtResource("4_731tb")]
+position = Vector2(640, 320)
+
+[node name="HeavyThrust" parent="." instance=ExtResource("4_731tb")]
+position = Vector2(960, 256)
+
+[node name="Brakes" parent="." instance=ExtResource("4_731tb")]
+position = Vector2(1280, 328)
 
 [connection signal="area_entered" from="Exit/ExitArea" to="." method="_on_exit_area_area_entered"]
