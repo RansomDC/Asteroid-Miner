@@ -5,7 +5,7 @@ signal laser_fired(position : Vector2, rotation : float, safeEnabled : bool, tri
 signal update_health(health)
 signal collect_health()
 signal collect_money()
-signal died
+signal died(position : Vector2)
 signal deduct_money(amount : int)
 signal max_health_changed(newMax : int)
 
@@ -110,6 +110,8 @@ func _on_player_area_area_entered(area):
 		
 	# Player gains money when a money crystal enters it's area
 	elif area is MoneyCrystal:
+		if playerIsDead:
+			return
 		collect_money.emit()
 		print("You got a money crystal!")
 		
@@ -124,7 +126,7 @@ func die():
 	if !playerIsDead:
 		playerIsDead = true
 		destructionComponent.destroy()
-		emit_signal("died")
+		died.emit(global_position)
 	# get killer (e.g. asteroid) angle of movenet
 	#deathMomentumDirection = killer.velocity
 

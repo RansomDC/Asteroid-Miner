@@ -1,20 +1,15 @@
 extends Node
 
-# Signals
-
 # Node Refs
-@onready var main_game        : MainGame = get_parent().get_parent()
+@onready var main_game : MainGame = get_parent().get_parent()
 
 # Preload Scenes
 @onready var asteroid_lg  = preload("res://Scenes/Asteroids/asteroid_lg.tscn")
 @onready var asteroid_md  = preload("res://Scenes/Asteroids/asteroid_md.tscn")
 @onready var asteroid_sm  = preload("res://Scenes/Asteroids/asteroid_sm.tscn")
 
-# Variables
-
 # Tools
 var rng = RandomNumberGenerator.new()
-
 
 # Methods
 func on_ass_destroyed(position : Vector2, asteroidType : Destructor):
@@ -34,7 +29,7 @@ func on_ass_destroyed(position : Vector2, asteroidType : Destructor):
 func setup_asteroid(newAsteroid : Destructor, location : Vector2):
 	newAsteroid.asteroid_destroyed.connect(on_ass_destroyed)
 	if newAsteroid is Asteroid_lg or newAsteroid is Asteroid_md:
-		newAsteroid.spawn_crystal.connect(main_game.on_spawn_crystal)
+		newAsteroid.spawn_crystal.connect(main_game.spawn_crystal)
 	newAsteroid.position = location
 	main_game.entity_root.call_deferred("add_child",newAsteroid)
 
