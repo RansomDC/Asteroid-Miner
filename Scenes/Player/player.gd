@@ -142,49 +142,92 @@ func try_get_upgrade(area):
 	var upgrade = area.get_parent()
 	print("Your money: " + str(mainGame.money) + ". The cost: " + str(upgrade.upgrade_cost))
 	if mainGame.money >= upgrade.upgrade_cost:
-		deduct_money.emit(upgrade.upgrade_cost)
-		enable_upgrade(upgrade.upgrade_type)
+		if enable_upgrade(upgrade.upgrade_type):
+			deduct_money.emit(upgrade.upgrade_cost)
 		
 
+# Returns false if the upgrade is not enabled true if it is
 func enable_upgrade(type : Enums.Upgrades):
 	match type:
 		Enums.Upgrades.SAFE_SHOT:
-			safe_shot_upgrade = true
-			print("You have safe shot!")
+			if safe_shot_upgrade == false:
+				safe_shot_upgrade = true
+				print("You have safe shot!")
+				return true
+			return false
 		Enums.Upgrades.TRI_SHOT:
-			triple_shot_upgrade = true
-			print("You have triple shot!")
+			if triple_shot_upgrade == false:
+				triple_shot_upgrade = true
+				print("You have triple shot!")
+				return true
+			return false
 		Enums.Upgrades.LONG_SHOT:
-			long_shot_upgrade = true
-			print("You have long shot!")
+			if long_shot_upgrade == false:
+				long_shot_upgrade = true
+				print("You have long shot!")
+				return true
+			return false
 		Enums.Upgrades.MED_SHIELD:
-			med_shield_upgrade = true
-			maxHealth = 3
-			max_health_changed.emit(maxHealth)
-			print("You have medium shields!")
+			if med_shield_upgrade == false && large_shield_upgrade == false && master_shield_upgrade == false:
+				reset_shield_tier_upgrades()
+				med_shield_upgrade = true
+				maxHealth = 3
+				max_health_changed.emit(maxHealth)
+				print("You have medium shields!")
+				return true
+			return false
 		Enums.Upgrades.HEAVY_SHIELD:
-			large_shield_upgrade = true
-			maxHealth = 4
-			max_health_changed.emit(maxHealth)
-			print("You have large shields!")
+			if large_shield_upgrade == false && master_shield_upgrade == false:
+				reset_shield_tier_upgrades()
+				large_shield_upgrade = true
+				maxHealth = 4
+				max_health_changed.emit(maxHealth)
+				print("You have large shields!")
+				return true
+			return false
 		Enums.Upgrades.MASTER_SHIELD:
-			master_shield_upgrade = true
-			maxHealth = 5
-			max_health_changed.emit(maxHealth)
-			print("You have master shields!")
+			if master_shield_upgrade == false:
+				reset_shield_tier_upgrades()
+				master_shield_upgrade = true
+				maxHealth = 5
+				max_health_changed.emit(maxHealth)
+				print("You have master shields!")
+				return true
+			return false
 		Enums.Upgrades.MED_ENGINES:
-			med_engine_upgrade = true
-			speed = 15
-			MAX_SPEED = 440
-			print("You have medium engines")
+			if med_engine_upgrade == false && large_engine_upgrade == false:
+				reset_engine_tier_upgrades()
+				med_engine_upgrade = true
+				speed = 15
+				MAX_SPEED = 440
+				print("You have medium engines")
+				return true
+			return false
 		Enums.Upgrades.HEAVY_ENGINES:
-			large_engine_upgrade = true
-			speed = 30
-			MAX_SPEED = 540
-			print("You have heavy engines")
+			if large_engine_upgrade == false:
+				reset_engine_tier_upgrades()
+				large_engine_upgrade = true
+				speed = 30
+				MAX_SPEED = 540
+				print("You have heavy engines")
+				return true
+			return false
 		Enums.Upgrades.BRAKES:
-			brakes_engine_upgrade = true
-			print("You have brakes")
+			if brakes_engine_upgrade == false:
+				brakes_engine_upgrade = true
+				print("You have brakes")
+				return true
+			return false
+	return false
+
+func reset_shield_tier_upgrades():
+	med_shield_upgrade = false
+	large_shield_upgrade = false
+	master_shield_upgrade = false
+
+func reset_engine_tier_upgrades():
+	med_engine_upgrade = false
+	large_engine_upgrade = false
 
 func disable_ship():
 	velocity = Vector2(0,0)
