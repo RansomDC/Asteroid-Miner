@@ -14,3 +14,6 @@ func _process(_delta):
 
 func _on_start_button_button_up():
 	start_game.emit()
+
+func _on_quit_button_button_up():
+	get_tree().quit()

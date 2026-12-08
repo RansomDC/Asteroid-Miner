@@ -21,7 +21,7 @@ var player         : Player = null
 var asteroid       : Destructor = null
 var hud            : Control = null
 var fadeTransition : CanvasLayer = null
-
+  
 var _current_level : BaseLevel = null
 var _current_menu  : BaseMenu = null
 
@@ -384,7 +384,9 @@ func _on_level_end_timer_timeout():
 func _complete_level():
 	await fadeTransition.fade(1.0, 1.0).finished
 	var entities = entity_root.get_children()
-	print(_current_level.scene_file_path)
+	
+	# Hide the controls on the first level change
+	hud.hide_controls()
 	
 	# Iterate the level number after you're done shopping
 	if _current_level is Level:
@@ -397,7 +399,7 @@ func _complete_level():
 	elif _current_level is CountScoreLevel:
 		load_level(SHOP_HUB_UID)
 	elif _current_level is ShopHubLevel:
-		current_level += 1
+		up_level()
 		hud.update_level_label(current_level)
 		load_level(LEVEL_SCENE_UID)
 	
@@ -406,6 +408,8 @@ func _complete_level():
 	
 	fadeTransition.fade(0, 0.5)
 
+func up_level():
+	current_level += 1
 
 func game_over():
 	await fadeTransition.fade(1.0, 1.0).finished
@@ -413,8 +417,7 @@ func game_over():
 	for entity in entities:
 		entity.queue_free()
 	load_level(GAME_OVER_UID)
-	
-	fadeTransition.fade(0, 0.5)
+
 
 func _on_request_main_menu():
 	await fadeTransition.fade(1.0, 1.0).finished

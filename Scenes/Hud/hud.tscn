@@ -73,3 +73,27 @@ script = ExtResource("1_e5bia")
 modulate = Color(0.384314, 0.376471, 0.396078, 1)
 points = PackedVector2Array(0, 40, 1920, 40)
 width = 3.0
+
+[node name="Controls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Movement" type="Label" parent="Controls"]
+offset_left = 1208.0
+offset_top = 304.0
+offset_right = 1540.0
+offset_bottom = 439.0
+theme_override_font_sizes/font_size = 30
+text = "← arrow to rotate left
+→ arrow to rotate right
+↑ to thrust"
+
+[node name="Fire" type="Label" parent="Controls"]
+offset_left = 384.0
+offset_top = 320.0
+offset_right = 558.0
+offset_bottom = 365.0
+theme_override_font_sizes/font_size = 30
+text = "Fire with Alt"
