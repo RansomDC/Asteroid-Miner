@@ -17,10 +17,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -112.0
-offset_top = 400.0
-offset_right = 113.0
-offset_bottom = 463.0
+offset_left = -624.0
+offset_top = 384.0
+offset_right = -399.0
+offset_bottom = 447.0
 grow_horizontal = 2
 theme = ExtResource("1_6u1vr")
 text = "Start Game"
@@ -49,14 +49,32 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -48.0
-offset_top = -480.0
-offset_right = 48.0
-offset_bottom = -417.0
+offset_left = -560.0
+offset_top = -440.0
+offset_right = -464.0
+offset_bottom = -377.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("1_6u1vr")
 text = "Quit"
+
+[node name="HighScores" type="RichTextLabel" parent="Control"]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 192.0
+offset_right = 1664.0
+offset_bottom = 960.0
+theme_override_font_sizes/normal_font_size = 40
+
+[node name="HighScoresLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 1041.0
+offset_top = 120.0
+offset_right = 1561.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 50
+text = "High Scores"
+horizontal_alignment = 1
 
 [connection signal="button_up" from="Control/StartButton" to="." method="_on_start_button_button_up"]
 [connection signal="button_up" from="Control/QuitButton" to="." method="_on_quit_button_button_up"]

@@ -2,18 +2,25 @@ class_name MainMenu extends BaseMenu
 
 signal start_game()
 
-# Called when the node enters the scene tree for the first time.
+@onready var high_score_list : RichTextLabel = $Control/HighScores
+
+var highScores : Array[String] = [
+	"1000000",
+	"5000000",
+	"50"
+]
+
 func _ready():
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta):
-	pass
-
+	_show_high_scores()
 
 func _on_start_button_button_up():
 	start_game.emit()
 
 func _on_quit_button_button_up():
 	get_tree().quit()
+
+func _show_high_scores():
+	high_score_list.clear()
+	
+	for score in Global.save_data.high_scores:
+		high_score_list.append_text(score.player + ": " + score.points + "\n")
