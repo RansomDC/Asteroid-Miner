@@ -23,4 +23,4 @@ func _show_high_scores():
 	high_score_list.clear()
 	
 	for score in Global.save_data.high_scores:
-		high_score_list.append_text(score.player + ": " + score.points + "\n")
+		high_score_list.append_text(score.player + ": " + str(score.points) + "\n")

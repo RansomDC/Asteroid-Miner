@@ -81,6 +81,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Movement" type="Label" parent="Controls"]
+layout_mode = 0
 offset_left = 1208.0
 offset_top = 304.0
 offset_right = 1540.0
@@ -91,6 +92,7 @@ text = "← arrow to rotate left
 ↑ to thrust"
 
 [node name="Fire" type="Label" parent="Controls"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 320.0
 offset_right = 558.0

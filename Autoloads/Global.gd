@@ -1,6 +1,5 @@
 extends Node
 
-
 var save_data : SaveData
 
 func _ready():

@@ -1,5 +1,4 @@
-class_name Score extends Node
+class_name Score extends Resource
 
-
-@export var player  : String = ""
-@export var points  : String = ""
+@export var player: String = ""
+@export var points: int    = 0

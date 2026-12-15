@@ -1,27 +1,32 @@
+
 class_name SaveData extends Resource
 
-@export var high_scores : Array[Score] = []
+@export var high_scores: Array[Score] = []
 
-const SAVE_PATH : String = "user://save_data.tres"
+const SAVE_PATH: String = "user://save_data.tres"
 
 func save() -> void:
-	ResourceSaver.save(self, SAVE_PATH)
+	var error = ResourceSaver.save(self, SAVE_PATH)
+	if error != OK:
+		push_error("Failed to save data: " + error_string(error))
+
 
 static func load_or_create() -> SaveData:
-	var res : SaveData
 	if FileAccess.file_exists(SAVE_PATH):
-		res = load(SAVE_PATH) as SaveData
-	else:
-		res = SaveData.new()
-	return res
+		var res = load(SAVE_PATH) as SaveData
+		if res != null:
+			return res
+
+	return SaveData.new()
 
 
-func try_add_high_score(newHighScore : Score):
+func try_add_high_score(new_high_score: Score) -> void:
+	var insert_index := high_scores.size()
+
 	for i in range(high_scores.size()):
-		var score = high_scores[i]
-		if score < newHighScore:
-			high_scores.insert(i, newHighScore)
-			return
-		
-	high_scores.sort()
-	
+		if new_high_score.points > high_scores[i].points:
+			insert_index = i
+			break
+
+	high_scores.insert(insert_index, new_high_score)
+	save()
