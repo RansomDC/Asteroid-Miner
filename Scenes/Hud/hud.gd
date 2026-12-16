@@ -1,5 +1,7 @@
 class_name Hud extends Control
 
+@onready var Controls = $Controls
+
 @onready var score = $Score:
 	set(value):
 		score.text = "Score: " + str(value)
@@ -37,3 +39,5 @@ func update_shield_bar(health : int):
 func update_shield_bar_max(newMax : int):
 	shieldBar.max_value = newMax
 
+func hide_controls():
+	Controls.hide()

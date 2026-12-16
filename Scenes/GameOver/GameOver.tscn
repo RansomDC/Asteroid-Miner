@@ -22,10 +22,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -232.0
+offset_top = -220.0
+offset_right = 228.0
+offset_bottom = -107.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 80
@@ -46,6 +46,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
 text = "Main Menu"
+
+[node name="AddHighScore" type="Control" parent="Control"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Enter Name" type="Label" parent="Control/AddHighScore"]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 472.0
+offset_right = 1134.0
+offset_bottom = 535.0
+theme_override_font_sizes/font_size = 21
+text = "New High Score! Enter name here:"
+
+[node name="LineEdit" type="LineEdit" parent="Control/AddHighScore"]
+layout_mode = 0
+offset_left = 808.0
+offset_top = 512.0
+offset_right = 1120.0
+offset_bottom = 568.0
+placeholder_text = "Your name..."
+max_length = 10
 
 [node name="PlayerSpawnPosition" type="Node2D" parent="."]
 position = Vector2(960, 540)

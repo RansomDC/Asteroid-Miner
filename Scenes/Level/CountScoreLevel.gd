@@ -4,7 +4,7 @@ signal reset_level_score()
 signal set_overall_score(newScore : int)
 
 var currentScore = 0
-var levelScore   = 10000
+var levelScore   = 0
 
 @onready var overall_score_value_label : Label = $Scores/OverallScoreValue
 @onready var level_score_value_label   : Label = $Scores/LevelScoreValue
