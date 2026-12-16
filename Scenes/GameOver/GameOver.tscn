@@ -61,13 +61,14 @@ offset_bottom = 535.0
 theme_override_font_sizes/font_size = 21
 text = "New High Score! Enter name here:"
 
-[node name="TextEdit" type="TextEdit" parent="Control/AddHighScore"]
+[node name="LineEdit" type="LineEdit" parent="Control/AddHighScore"]
 layout_mode = 0
 offset_left = 808.0
-offset_top = 504.0
+offset_top = 512.0
 offset_right = 1120.0
 offset_bottom = 568.0
 placeholder_text = "Your name..."
+max_length = 10
 
 [node name="PlayerSpawnPosition" type="Node2D" parent="."]
 position = Vector2(960, 540)

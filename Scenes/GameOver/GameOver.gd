@@ -2,9 +2,10 @@
 class_name GameOverLevel extends BaseLevel
 
 signal request_main_menu()
+signal set_game_score()
 
 @onready var highScore = $Control/AddHighScore
-@onready var textInput = $Control/AddHighScore/TextEdit
+@onready var textInput = $Control/AddHighScore/LineEdit
 
 const MAX_HIGH_SCORES := 10
 
@@ -14,7 +15,7 @@ var endScore: int = 100
 
 func _ready() -> void:
 	highScore.hide()
-
+	set_game_score.emit()
 	endScore = get_parent().get_parent().get_parent().overallScore
 
 	var scores = Global.save_data.high_scores

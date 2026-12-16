@@ -202,6 +202,7 @@ func _deferred_load_level(level_scene_uid : String) -> void:
 	
 	if _current_level is GameOverLevel:
 		_current_level.request_main_menu.connect(_on_request_main_menu)
+		_current_level.set_game_score.connect(_int_on_set_overall_score)
 	
 	level_root.add_child(_current_level)
 	
@@ -367,6 +368,9 @@ func update_score(points : int):
 
 func _on_set_overall_score(newScore : int):
 	overallScore = newScore
+
+func _int_on_set_overall_score():
+	overallScore += score
 
 func _on_reset_level_score():
 	score = 0

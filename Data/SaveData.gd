@@ -20,13 +20,24 @@ static func load_or_create() -> SaveData:
 	return SaveData.new()
 
 
-func try_add_high_score(new_high_score: Score) -> void:
-	var insert_index := high_scores.size()
-
+func try_add_high_score(newHighScore: Score) -> bool:
+	# Find the first score that the new score beats.
 	for i in range(high_scores.size()):
-		if new_high_score.points > high_scores[i].points:
-			insert_index = i
-			break
+		if int(newHighScore.points) > int(high_scores[i].points):
+			high_scores.insert(i, newHighScore)
 
-	high_scores.insert(insert_index, new_high_score)
-	save()
+			# Keep only the top 10.
+			if high_scores.size() > 10:
+				high_scores.resize(10)
+
+			save()
+			return true
+
+	# If there are fewer than 10 scores, add the new one.
+	if high_scores.size() < 10:
+		high_scores.append(newHighScore)
+		save()
+		return true
+
+	# The new score didn't make the top 10.
+	return false
