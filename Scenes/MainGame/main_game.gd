@@ -56,7 +56,7 @@ var money             : int = 0
 var current_level     : int = 1
 
 func _ready() -> void:
-	load_menu(MAIN_MENU_SCENE)
+	load_level(MAIN_MENU_SCENE)
 	load_transitions()
 
 
@@ -90,15 +90,23 @@ func _deferred_load_menu(menu_scene_uid : String) -> void:
 		ResourceLoader.load(menu_scene_uid, "PackedScene") as PackedScene
 	
 	if new_menu_packed == null:
-		push_error("Could not load level as a packed scene" + menu_scene_uid)
+		push_error("Could not load menu as a packed scene" + menu_scene_uid)
 		return
 	
 	_current_menu = new_menu_packed.instantiate() as BaseMenu
 	
-	if _current_menu is MainMenu:
-		_current_menu.start_game.connect(_on_start_game)
+#	if _current_menu is MainMenu:
+#		_current_menu.start_game.connect(_on_start_game)
 	
 	level_root.add_child(_current_menu)
+
+func close_menu():
+	_deferred_close_menu.call_deferred()
+
+func _deferred_close_menu():
+	if _current_menu != null:
+		_current_menu.queue_free()
+		_current_menu = null
 
 
 func load_transitions() -> void:
@@ -203,6 +211,9 @@ func _deferred_load_level(level_scene_uid : String) -> void:
 	if _current_level is GameOverLevel:
 		_current_level.request_main_menu.connect(_on_request_main_menu)
 		_current_level.set_game_score.connect(_int_on_set_overall_score)
+	
+	if _current_level is MainMenu:
+		_current_level.start_game.connect(_on_start_game)
 	
 	level_root.add_child(_current_level)
 	
@@ -428,7 +439,7 @@ func _on_request_main_menu():
 	if is_instance_valid(hud):
 		hud.queue_free()
 		hud = null
-	_deferred_load_menu(MAIN_MENU_SCENE)
+	_deferred_load_level(MAIN_MENU_SCENE)
 	fadeTransition.fade(0, 0.5)
 
 ### DEBUG ACTIONS ###

@@ -1,4 +1,4 @@
-class_name MainMenu extends BaseMenu
+class_name MainMenu extends BaseLevel
 
 signal start_game()
 
