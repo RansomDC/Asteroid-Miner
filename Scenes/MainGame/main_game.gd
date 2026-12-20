@@ -7,6 +7,7 @@ extends Node
 const LEVEL_SCENE_UID     : String = "uid://cuvxplv7nn65r"
 const COUNT_SCORE_UID     : String = "uid://b3m4a6w6q6764"
 const MAIN_MENU_SCENE     : String = "uid://cugbd0gchmoe7"
+const PAUSE_MENU_SCENE    : String = "uid://dn8fo0dsajirv"
 const SHOP_HUB_UID        : String = "uid://bjo3rstmax8wa"
 const GAME_OVER_UID       : String = "uid://cqy2c0p8rbfgv"
 
@@ -57,6 +58,7 @@ var current_level     : int = 1
 
 func _ready() -> void:
 	load_level(MAIN_MENU_SCENE)
+	load_menu(PAUSE_MENU_SCENE)
 	load_transitions()
 
 
@@ -79,26 +81,26 @@ func _deferred_load_menu(menu_scene_uid : String) -> void:
 	if _current_menu != null:
 		_current_menu.queue_free()
 		_current_menu = null
-	
+
 	if _current_level != null:
 		_current_level.queue_free()
 		_current_level = null
-	
+
 	await get_tree().process_frame
-	
+
 	var new_menu_packed : PackedScene =\
 		ResourceLoader.load(menu_scene_uid, "PackedScene") as PackedScene
-	
+
 	if new_menu_packed == null:
 		push_error("Could not load menu as a packed scene" + menu_scene_uid)
 		return
-	
+
 	_current_menu = new_menu_packed.instantiate() as BaseMenu
-	
+
 #	if _current_menu is MainMenu:
 #		_current_menu.start_game.connect(_on_start_game)
-	
-	level_root.add_child(_current_menu)
+
+	pause_root.add_child(_current_menu)
 
 func close_menu():
 	_deferred_close_menu.call_deferred()
@@ -173,13 +175,10 @@ func load_level(level_scene : String) -> void:
 
 
 func _deferred_load_level(level_scene_uid : String) -> void:
+	print("Level load requested")
 	if _current_level != null:
 		_current_level.queue_free()
 		_current_level = null
-	
-	if _current_menu != null:
-		_current_menu.queue_free()
-		_current_menu = null
 	
 	#Allow the old level to finish freeing before adding the new one
 	await get_tree().process_frame
