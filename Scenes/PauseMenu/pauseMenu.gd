@@ -6,7 +6,7 @@ func _process(_delta):
 	testEsc()
 
 func resume():
-	get_tree(). paused = false
+	get_tree().paused = false
 	$AnimationPlayer.play_backwards("blur")
 
 func pause():

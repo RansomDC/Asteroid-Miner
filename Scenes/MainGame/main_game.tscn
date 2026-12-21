@@ -47,7 +47,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PauseLayer" type="CanvasLayer" parent="."]
-process_mode = 3
+process_mode = 2
 
 [node name="PauseRoot" type="Control" parent="PauseLayer"]
 layout_mode = 3
