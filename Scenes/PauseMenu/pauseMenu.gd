@@ -1,5 +1,7 @@
 class_name PauseMenu extends BaseMenu
 
+signal request_main_menu()
+
 func _process(_delta):
 	testEsc()
 
@@ -21,7 +23,11 @@ func testEsc():
 
 
 func _on_resume_pressed():
-	pass
+	resume()
 
 func _on_main_menu_pressed():
-	pass
+	request_main_menu.emit()
+	resume()
+
+func _on_quit_game_pressed():
+	get_tree().quit()

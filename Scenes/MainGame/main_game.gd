@@ -82,10 +82,6 @@ func _deferred_load_menu(menu_scene_uid : String) -> void:
 		_current_menu.queue_free()
 		_current_menu = null
 
-	if _current_level != null:
-		_current_level.queue_free()
-		_current_level = null
-
 	await get_tree().process_frame
 
 	var new_menu_packed : PackedScene =\
@@ -97,8 +93,8 @@ func _deferred_load_menu(menu_scene_uid : String) -> void:
 
 	_current_menu = new_menu_packed.instantiate() as BaseMenu
 
-#	if _current_menu is MainMenu:
-#		_current_menu.start_game.connect(_on_start_game)
+	if _current_menu is PauseMenu:
+		_current_menu.request_main_menu.connect(_on_request_main_menu)
 
 	pause_root.add_child(_current_menu)
 
@@ -175,7 +171,7 @@ func load_level(level_scene : String) -> void:
 
 
 func _deferred_load_level(level_scene_uid : String) -> void:
-	print("Level load requested")
+	
 	if _current_level != null:
 		_current_level.queue_free()
 		_current_level = null
@@ -218,7 +214,7 @@ func _deferred_load_level(level_scene_uid : String) -> void:
 	
 	#Allow level to fully proces before accessing it
 	await get_tree().process_frame
-	if level_scene_uid != GAME_OVER_UID:
+	if level_scene_uid != GAME_OVER_UID && level_scene_uid != MAIN_MENU_SCENE:
 		_place_player_at_level_spawn()
 
 
@@ -229,7 +225,7 @@ func _on_request_scene_change(levelUid : String) -> void:
 		player.reset_position()
 	
 	load_level(levelUid)
-	if levelUid != GAME_OVER_UID:
+	if levelUid != GAME_OVER_UID && levelUid != MAIN_MENU_SCENE:
 		_place_player_at_level_spawn()
 	
 	fadeTransition.fade(0, 0.5)
@@ -433,13 +429,22 @@ func game_over():
 	load_level(GAME_OVER_UID)
 
 
-func _on_request_main_menu():
+func _on_request_main_menu():	
 	await fadeTransition.fade(1.0, 1.0).finished
+	
 	if is_instance_valid(hud):
 		hud.queue_free()
 		hud = null
-	_deferred_load_level(MAIN_MENU_SCENE)
+	
+	await _deferred_load_level(MAIN_MENU_SCENE)
+	clear_entities()
+	
 	fadeTransition.fade(0, 0.5)
+
+
+func clear_entities():
+	for child in entity_root.get_children():
+		child.queue_free()
 
 ### DEBUG ACTIONS ###
 

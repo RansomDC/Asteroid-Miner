@@ -28,6 +28,15 @@ process_mode = 1
 
 [node name="EffectRoot" type="Node2D" parent="World"]
 
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="TransitionRoot" type="Control" parent="TransitionLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="HudLayer" type="CanvasLayer" parent="."]
 process_mode = 1
 
@@ -53,15 +62,6 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="TransitionLayer" type="CanvasLayer" parent="."]
-process_mode = 3
-
-[node name="TransitionRoot" type="Control" parent="TransitionLayer"]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="DebugLayer" type="CanvasLayer" parent="."]
 process_mode = 3
